@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64" role="img" aria-label="CrackChat">
+  <rect width="64" height="64" fill="#7B1E3A"/>
+  <path d="M23 10H44C51 10 55 14 55 21V32C55 39 51 43 44 43H23C16 43 12 39 12 32V21C12 14 16 10 23 10Z" fill="#D8A7B1"/>
+  <path d="M20 15H40C47 15 51 19 51 26V37C51 44 47 48 40 48H26L12 55 15 45C11 43 9 40 9 35V26C9 19 13 15 20 15Z" fill="#F7F0E6"/>
+  <path d="M39.1924 21.8076A13 13 0 1 0 39.1924 40.1924A3 3 0 0 0 34.9497 35.9497A7 7 0 1 1 34.9497 26.0503A3 3 0 0 0 39.1924 21.8076Z" fill="#7B1E3A"/>
+</svg>

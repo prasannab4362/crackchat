@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">CrackChat concept 01: Open Halo</title>
+  <desc id="desc">A cream C rests inside a dusty pink circular conversation halo on burgundy. The ring has a small speech tail.</desc>
+  <rect width="64" height="64" rx="14" fill="#7B1E3A"/>
+  <circle cx="32" cy="29" r="21" fill="none" stroke="#D8A7B1" stroke-width="5"/>
+  <path d="M17 42 12 55 29 49Z" fill="#D8A7B1"/>
+  <path d="M40 21A11.3 11.3 0 1 0 40 37" fill="none" stroke="#F7F0E6" stroke-width="6" stroke-linecap="round"/>
+</svg>

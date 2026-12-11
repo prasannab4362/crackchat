@@ -3,7 +3,7 @@ import { BRAND } from '@/config/brand';
 
 // CrackChat favicon — the same mark as `BrandMark` in
 // `src/components/brand/brand-mark.tsx`: burgundy rounded square,
-// cream speech bubble, dusty-pink "C" swirl. Next.js renders this at
+// two overlapping chat bubbles with a burgundy C. Next.js renders this at
 // build time and auto-injects <link rel="icon"> into <head>.
 
 export const runtime = 'edge';
@@ -26,20 +26,17 @@ export default function Icon() {
     >
       <svg width="32" height="32" viewBox="0 0 64 64">
         <path
-          d="M43.5 21.4A15 15 0 1 0 43.5 40.6"
-          fill="none"
-          stroke={cream}
-          strokeWidth="7"
-          strokeLinecap="round"
+          d="M23 10H44C51 10 55 14 55 21V32C55 39 51 43 44 43H23C16 43 12 39 12 32V21C12 14 16 10 23 10Z"
+          fill={dustyPink}
         />
         <path
-          d="M18.5 40.5 12.5 53 27 46.5Z"
+          d="M20 15H40C47 15 51 19 51 26V37C51 44 47 48 40 48H26L12 55 15 45C11 43 9 40 9 35V26C9 19 13 15 20 15Z"
           fill={cream}
-          stroke={cream}
-          strokeWidth="2"
-          strokeLinejoin="round"
         />
-        <circle cx="43.5" cy="31" r="4.4" fill={dustyPink} />
+        <path
+          d="M39.1924 21.8076A13 13 0 1 0 39.1924 40.1924A3 3 0 0 0 34.9497 35.9497A7 7 0 1 1 34.9497 26.0503A3 3 0 0 0 39.1924 21.8076Z"
+          fill={burgundy}
+        />
       </svg>
     </div>,
     { ...size }

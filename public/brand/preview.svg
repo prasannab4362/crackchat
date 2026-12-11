@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">CrackChat — Warm Welcome</title>
+<desc id="desc">Final logo proof. Top: outlined wordmark on cream and square app icon. Middle: outlined wordmark on burgundy. Bottom: the rounded mark at 16, 24, 32, and 64 pixels, plus a large rounded mark.</desc>
+<defs>
+<symbol id="mark" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#7B1E3A"/>
+  <path d="M23 10H44C51 10 55 14 55 21V32C55 39 51 43 44 43H23C16 43 12 39 12 32V21C12 14 16 10 23 10Z" fill="#D8A7B1"/>
+  <path d="M20 15H40C47 15 51 19 51 26V37C51 44 47 48 40 48H26L12 55 15 45C11 43 9 40 9 35V26C9 19 13 15 20 15Z" fill="#F7F0E6"/>
+  <path d="M39.1924 21.8076A13 13 0 1 0 39.1924 40.1924A3 3 0 0 0 34.9497 35.9497A7 7 0 1 1 34.9497 26.0503A3 3 0 0 0 39.1924 21.8076Z" fill="#7B1E3A"/>
+</symbol>
+<symbol id="wordmark" viewBox="0 0 360 64">
+  <g>
+    <rect width="64" height="64" rx="14" fill="#7B1E3A"/>
+    <path d="M23 10H44C51 10 55 14 55 21V32C55 39 51 43 44 43H23C16 43 12 39 12 32V21C12 14 16 10 23 10Z" fill="#D8A7B1"/>
+    <path d="M20 15H40C47 15 51 19 51 26V37C51 44 47 48 40 48H26L12 55 15 45C11 43 9 40 9 35V26C9 19 13 15 20 15Z" fill="#F7F0E6"/>
+    <path d="M39.1924 21.8076A13 13 0 1 0 39.1924 40.1924A3 3 0 0 0 34.9497 35.9497A7 7 0 1 1 34.9497 26.0503A3 3 0 0 0 39.1924 21.8076Z" fill="#7B1E3A"/>
+  </g>
+  <!-- Original hand-drawn letter outlines: C r a c k C h a t. -->
+  <g transform="translate(80)" fill="#7B1E3A" fill-rule="evenodd">
+    <path d="M29 18C25 14 21 13 16 13C6 13 0 20 0 32S6 51 16 51C21 51 25 49 29 45L24 40C22 43 19 44 16 44C10 44 7 40 7 32S10 20 16 20C19 20 22 21 24 24Z"/>
+    <path transform="translate(35)" d="M0 25H7V29C9 26 12 24 17 24H19V31H16C10 31 7 34 7 40V50H0Z"/>
+    <path transform="translate(58)" d="M20 25H27V50H20V47C18 50 15 51 11 51C4 51 0 46 0 38C0 30 4 24 11 24C15 24 18 26 20 28ZM20 38C20 33 18 30 14 30C10 30 7 33 7 38C7 42 10 45 14 45C18 45 20 42 20 38Z"/>
+    <path transform="translate(90)" d="M24 28L20 33C18 31 16 30 13 30C9 30 7 33 7 38S9 45 13 45C16 45 18 44 20 42L24 47C21 50 18 51 13 51C5 51 0 46 0 38S5 24 13 24C18 24 21 25 24 28Z"/>
+    <path transform="translate(119)" d="M0 14H7V34L17 25H26L15 36 27 50H18L7 38V50H0Z"/>
+    <path transform="translate(151)" d="M29 18C25 14 21 13 16 13C6 13 0 20 0 32S6 51 16 51C21 51 25 49 29 45L24 40C22 43 19 44 16 44C10 44 7 40 7 32S10 20 16 20C19 20 22 21 24 24Z"/>
+    <path transform="translate(186)" d="M0 14H7V28C9 25 12 24 16 24C23 24 26 28 26 35V50H19V36C19 32 17 30 14 30C10 30 7 33 7 37V50H0Z"/>
+    <path transform="translate(217)" d="M20 25H27V50H20V47C18 50 15 51 11 51C4 51 0 46 0 38C0 30 4 24 11 24C15 24 18 26 20 28ZM20 38C20 33 18 30 14 30C10 30 7 33 7 38C7 42 10 45 14 45C18 45 20 42 20 38Z"/>
+    <path transform="translate(249)" d="M5 18H12V25H19V31H12V41C12 44 13 45 16 45H19V50C17 51 15 51 13 51C7 51 5 48 5 42V31H0V25H5Z"/>
+  </g>
+</symbol>
+<symbol id="reverse" viewBox="0 0 360 64">
+  <g>
+    <rect width="64" height="64" rx="14" fill="#7B1E3A"/>
+    <path d="M23 10H44C51 10 55 14 55 21V32C55 39 51 43 44 43H23C16 43 12 39 12 32V21C12 14 16 10 23 10Z" fill="#D8A7B1"/>
+    <path d="M20 15H40C47 15 51 19 51 26V37C51 44 47 48 40 48H26L12 55 15 45C11 43 9 40 9 35V26C9 19 13 15 20 15Z" fill="#F7F0E6"/>
+    <path d="M39.1924 21.8076A13 13 0 1 0 39.1924 40.1924A3 3 0 0 0 34.9497 35.9497A7 7 0 1 1 34.9497 26.0503A3 3 0 0 0 39.1924 21.8076Z" fill="#7B1E3A"/>
+  </g>
+  <!-- Original hand-drawn letter outlines: C r a c k C h a t. -->
+  <g transform="translate(80)" fill="#F7F0E6" fill-rule="evenodd">
+    <path d="M29 18C25 14 21 13 16 13C6 13 0 20 0 32S6 51 16 51C21 51 25 49 29 45L24 40C22 43 19 44 16 44C10 44 7 40 7 32S10 20 16 20C19 20 22 21 24 24Z"/>
+    <path transform="translate(35)" d="M0 25H7V29C9 26 12 24 17 24H19V31H16C10 31 7 34 7 40V50H0Z"/>
+    <path transform="translate(58)" d="M20 25H27V50H20V47C18 50 15 51 11 51C4 51 0 46 0 38C0 30 4 24 11 24C15 24 18 26 20 28ZM20 38C20 33 18 30 14 30C10 30 7 33 7 38C7 42 10 45 14 45C18 45 20 42 20 38Z"/>
+    <path transform="translate(90)" d="M24 28L20 33C18 31 16 30 13 30C9 30 7 33 7 38S9 45 13 45C16 45 18 44 20 42L24 47C21 50 18 51 13 51C5 51 0 46 0 38S5 24 13 24C18 24 21 25 24 28Z"/>
+    <path transform="translate(119)" d="M0 14H7V34L17 25H26L15 36 27 50H18L7 38V50H0Z"/>
+    <path transform="translate(151)" d="M29 18C25 14 21 13 16 13C6 13 0 20 0 32S6 51 16 51C21 51 25 49 29 45L24 40C22 43 19 44 16 44C10 44 7 40 7 32S10 20 16 20C19 20 22 21 24 24Z"/>
+    <path transform="translate(186)" d="M0 14H7V28C9 25 12 24 16 24C23 24 26 28 26 35V50H19V36C19 32 17 30 14 30C10 30 7 33 7 37V50H0Z"/>
+    <path transform="translate(217)" d="M20 25H27V50H20V47C18 50 15 51 11 51C4 51 0 46 0 38C0 30 4 24 11 24C15 24 18 26 20 28ZM20 38C20 33 18 30 14 30C10 30 7 33 7 38C7 42 10 45 14 45C18 45 20 42 20 38Z"/>
+    <path transform="translate(249)" d="M5 18H12V25H19V31H12V41C12 44 13 45 16 45H19V50C17 51 15 51 13 51C7 51 5 48 5 42V31H0V25H5Z"/>
+  </g>
+</symbol>
+<symbol id="app" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#7B1E3A"/>
+  <path d="M23 10H44C51 10 55 14 55 21V32C55 39 51 43 44 43H23C16 43 12 39 12 32V21C12 14 16 10 23 10Z" fill="#D8A7B1"/>
+  <path d="M20 15H40C47 15 51 19 51 26V37C51 44 47 48 40 48H26L12 55 15 45C11 43 9 40 9 35V26C9 19 13 15 20 15Z" fill="#F7F0E6"/>
+  <path d="M39.1924 21.8076A13 13 0 1 0 39.1924 40.1924A3 3 0 0 0 34.9497 35.9497A7 7 0 1 1 34.9497 26.0503A3 3 0 0 0 39.1924 21.8076Z" fill="#7B1E3A"/>
+</symbol>
+</defs>
+<rect width="1200" height="800" fill="#F7F0E6"/>
+<use href="#wordmark" x="72" y="122" width="720" height="128"/>
+<use href="#app" x="936" y="90" width="168" height="168"/>
+<rect y="330" width="1200" height="250" fill="#7B1E3A"/>
+<use href="#reverse" x="72" y="392" width="720" height="128"/>
+<use href="#mark" x="96" y="684" width="16" height="16"/>
+<use href="#mark" x="160" y="680" width="24" height="24"/>
+<use href="#mark" x="240" y="676" width="32" height="32"/>
+<use href="#mark" x="344" y="660" width="64" height="64"/>
+<use href="#mark" x="936" y="620" width="144" height="144"/>
+<path d="M96 624H408" fill="none" stroke="#D8A7B1" stroke-width="2"/>
+</svg>

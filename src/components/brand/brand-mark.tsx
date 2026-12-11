@@ -2,8 +2,10 @@ import { cn } from '@/lib/utils';
 import { BRAND } from '@/config/brand';
 
 /**
- * CrackChat logo mark — a burgundy rounded square with a cream "C" shaped like a speech bubble and a dusty-pink message dot. Pure SVG with fixed brand colours
- * so it reads the same in light and dark mode and on any accent theme.
+ * CrackChat logo mark: two overlapping chat bubbles (a warm welcome), a
+ * cream one in front of a dusty-pink one, with a burgundy C cut into the
+ * front bubble. Pure SVG with fixed brand colours so it reads the same in
+ * light and dark mode and on any accent theme.
  * `src/app/icon.tsx` draws the same mark for the favicon.
  */
 export function BrandMark({
@@ -21,22 +23,19 @@ export function BrandMark({
       aria-label={title}
       className={cn('size-8 shrink-0', className)}
     >
-      <rect width="64" height="64" rx="15" fill={burgundy} />
+      <rect width="64" height="64" rx="14" fill={burgundy} />
       <path
-        d="M43.5 21.4A15 15 0 1 0 43.5 40.6"
-        fill="none"
-        stroke={cream}
-        strokeWidth="7"
-        strokeLinecap="round"
+        d="M23 10H44C51 10 55 14 55 21V32C55 39 51 43 44 43H23C16 43 12 39 12 32V21C12 14 16 10 23 10Z"
+        fill={dustyPink}
       />
       <path
-        d="M18.5 40.5 12.5 53 27 46.5Z"
+        d="M20 15H40C47 15 51 19 51 26V37C51 44 47 48 40 48H26L12 55 15 45C11 43 9 40 9 35V26C9 19 13 15 20 15Z"
         fill={cream}
-        stroke={cream}
-        strokeWidth="2"
-        strokeLinejoin="round"
       />
-      <circle cx="43.5" cy="31" r="4.4" fill={dustyPink} />
+      <path
+        d="M39.1924 21.8076A13 13 0 1 0 39.1924 40.1924A3 3 0 0 0 34.9497 35.9497A7 7 0 1 1 34.9497 26.0503A3 3 0 0 0 39.1924 21.8076Z"
+        fill={burgundy}
+      />
     </svg>
   );
 }

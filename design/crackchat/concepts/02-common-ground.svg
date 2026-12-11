@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">CrackChat concept 02: Common Ground</title>
+  <desc id="desc">Two equally sized opposing C-shaped chat halves, cream and dusty pink, balance each other across a shared burgundy space.</desc>
+  <rect width="64" height="64" rx="14" fill="#7B1E3A"/>
+  <path d="M26 15H23C17 15 13 19 13 25V35C13 41 17 45 23 45H26" fill="none" stroke="#F7F0E6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M17 38 12 54 27 45Z" fill="#F7F0E6"/>
+  <path d="M38 15H41C47 15 51 19 51 25V35C51 41 47 45 41 45H38" fill="none" stroke="#D8A7B1" stroke-width="8" stroke-linecap="round"/>
+  <path d="M47 38 52 54 37 45Z" fill="#D8A7B1"/>
+</svg>
