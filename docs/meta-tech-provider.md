@@ -16,6 +16,7 @@ confirm each one against Meta's current documentation
 | Meta app name | `crackchat` (type: Business) | Created |
 | Business verification | Green Automation Solution | Completed |
 | Tech Provider status | | **Pending Meta approval** |
+| Embedded Signup in the product | Built, needs Meta configuration (section 4) | Ready |
 | Tech Provider choice | Cannot be reversed once identified | Accepted |
 
 ## Public pages Meta asks for
@@ -40,13 +41,21 @@ Before submitting anything to Meta:
 
 ## 1. App settings (Meta for Developers → crackchat → App settings → Basic)
 
-- App icon: 1024 x 1024 PNG of the CrackChat logo (`public/crackchat-logo.svg`).
-- Privacy policy URL, Terms of service URL and **User data deletion** →
-  "Data deletion instructions URL" from the table above.
-- Category: Business and pages. Contact email: support@crackchat.in.
-- Copy **App ID** and **App secret** into the deployment as `META_APP_ID` and
-  `META_APP_SECRET`. The secret must belong to *this* app, otherwise incoming
-  webhooks fail their signature check.
+Meta's "Currently ineligible for submission" banner lists what is missing. Fill in:
+
+| Field | Value |
+|---|---|
+| App icon (1024 x 1024) | Upload `public/crackchat-app-icon-1024.png` from this repo |
+| Privacy Policy URL | `https://crackchat.in/privacy-policy/` |
+| Terms of Service URL | `https://crackchat.in/terms/` |
+| User data deletion | choose "Data deletion instructions URL" → `https://crackchat.in/data-deletion/` |
+| App domains | `crackchat.in` and `app.crackchat.in` |
+| Category | **Business and pages** (or "Messaging") |
+| Contact email | a mailbox you read; `support@crackchat.in` once it exists |
+
+Then copy **App ID** and **App secret** from the top of the same page into the
+deployment as `META_APP_ID` and `META_APP_SECRET`. The secret must belong to
+*this* app, otherwise incoming webhooks fail their signature check.
 
 ## 2. Webhook (WhatsApp → Configuration)
 
@@ -74,28 +83,53 @@ and a test login. Prepare:
 4. Plain explanations of why each permission is needed (the app sends customer
    replies and campaigns on the customer's behalf, and manages their templates).
 
-## 4. Customer onboarding: Embedded Signup (code work still needed)
+## 4. Customer onboarding: Embedded Signup (built in)
 
-A Tech Provider normally lets customers connect their own WhatsApp number with
-Meta's **Embedded Signup**: a Facebook popup where the customer logs in, picks
-or creates their WhatsApp Business account and approves access, with no copying
-of IDs and tokens.
+Customers connect their own number with Meta's **Embedded Signup (v4)** popup:
+Settings → WhatsApp → **Connect WhatsApp**. The manual form (paste IDs and a
+token) is still there for your own numbers.
 
-**CrackChat does not have this yet.** Today a customer connects by pasting a
-phone number ID, WABA ID and access token in Settings → WhatsApp. That works
-for your own numbers and for customers you set up by hand, but a Tech Provider
-review expects the popup flow. Building it means:
+How it works in CrackChat:
 
-1. A Facebook Login for Business configuration with the WhatsApp permissions
-   (gives a `config_id`).
-2. A "Connect WhatsApp" button in Settings that loads the Facebook JS SDK and
-   starts Embedded Signup.
-3. A server route that exchanges the returned code for a business token,
-   stores it encrypted, subscribes the app to the customer's WABA and registers
-   the number.
-4. The new `META_CONFIG_ID` setting and the app ID in the page.
+1. The button loads Meta's JS SDK and opens the popup.
+2. The popup reports the customer's `waba_id` and `phone_number_id` (a browser
+   message from facebook.com, origin-checked) and a one-time token code.
+3. The server (`POST /api/whatsapp/embedded-signup`, admin only) exchanges the
+   code for the customer's business token using the app secret, then runs the
+   normal save path: verify the number, subscribe the app to the account's
+   webhooks, register the number with a generated two-step PIN, and store the
+   token encrypted.
 
-This is a self-contained feature. Say the word and I will build and test it.
+To switch it on:
+
+1. In the Meta App Dashboard add the **Facebook Login for Business** product.
+   Under Settings → Client OAuth settings turn **Yes**: Client OAuth login,
+   Web OAuth login, Enforce HTTPS, Embedded Browser OAuth Login, Use Strict
+   Mode for redirect URIs, Login with the JavaScript SDK.
+2. Add `https://app.crackchat.in` to **Allowed domains** and **Valid OAuth
+   redirect URIs**.
+3. Under Configurations → Create from template, pick **WhatsApp Embedded Signup
+   Configuration**. Meta offers a "60 Expiration Token" variant; it gives
+   customer tokens that stop working after 60 days, so prefer the variant
+   without expiry if it is offered. Copy the **Configuration ID**.
+4. Set `NEXT_PUBLIC_META_APP_ID` (the App ID) and `NEXT_PUBLIC_META_CONFIG_ID`
+   in the deployment **before building**: they are baked into the browser code.
+   The button stays hidden until both are set.
+5. Subscribe the app webhook to `account_update` as well as the fields in
+   section 2.
+
+Limits to know about:
+
+- Numbers already used in the WhatsApp Business **app** (coexistence) are not
+  supported yet. The popup reports it and the customer is told to use another
+  number or the manual form.
+- Until your app has Advanced access, only people with a role on the app
+  (admin, developer, tester) can complete the popup.
+- Without a Solution Partner credit line, each customer must add a payment
+  method in WhatsApp Manager before they can send messages.
+- New Tech Providers can onboard 10 customer accounts per rolling week;
+  completing Business Verification, App Review and Access Verification lifts
+  this to 200.
 
 ## 5. Go live
 

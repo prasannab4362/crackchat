@@ -1957,7 +1957,17 @@
       "phoneNumberIdNotNumeric": "Phone Number ID must contain only digits. Copy the numeric id from Meta → WhatsApp → API Setup, not the phone number itself.",
       "wabaIdNotNumeric": "WhatsApp Business Account ID must contain only digits. Copy it from Meta → WhatsApp → API Setup.",
       "wabaSubscribed": "The WhatsApp Business Account is subscribed to this app — inbound webhooks can be delivered.",
-      "wabaNotSubscribed": "The WhatsApp Business Account is not subscribed to this app, so Meta will not deliver inbound webhooks. Re-enter the access token and save again to subscribe it."
+      "wabaNotSubscribed": "The WhatsApp Business Account is not subscribed to this app, so Meta will not deliver inbound webhooks. Re-enter the access token and save again to subscribe it.",
+      "embeddedSignupTitle": "Connect with Facebook",
+      "embeddedSignupDesc": "The quickest way: sign in with Meta, pick or create your WhatsApp Business account and number. No IDs or tokens to copy.",
+      "embeddedSignupButton": "Connect WhatsApp",
+      "embeddedSignupBusy": "Connecting…",
+      "embeddedSignupCancelled": "WhatsApp setup was cancelled.",
+      "embeddedSignupFailed": "Could not finish connecting WhatsApp. Please try again.",
+      "embeddedSignupConnected": "WhatsApp connected.",
+      "embeddedSignupUnsupported": "Numbers already used in the WhatsApp Business app are not supported yet. Use a number that is not in use on WhatsApp, or enter the details manually below.",
+      "embeddedSignupSdkFailed": "Could not load Facebook. Disable any ad blocker for this site and try again.",
+      "embeddedSignupManualHint": "Prefer to paste IDs and a token yourself? Use the manual form below."
     },
     "sections": {
       "overview": "Overview",
@@ -2891,7 +2901,10 @@
       "phoneCheckFailed": "Phone metadata check failed: {message}",
       "wabaNoApps": "WABA has no subscribed apps. Re-save the configuration to subscribe.",
       "wabaCheckFailed": "WABA subscription check failed: {message}",
-      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save."
+      "noWabaId": "No WABA ID on file — webhooks can't be wired without it. Add it in the form and re-save.",
+      "embeddedSignupInvalid": "The WhatsApp signup did not return valid account details. Please try again.",
+      "embeddedSignupNotConfigured": "WhatsApp signup is not set up on this server (META_APP_ID and META_APP_SECRET are required).",
+      "embeddedSignupExchangeFailed": "Meta did not accept the signup. The code may have expired; please try again."
     },
     "media": {
       "idRequired": "Media ID is required",

@@ -1957,7 +1957,17 @@
       "phoneNumberIdNotNumeric": "El Phone Number ID debe contener solo dígitos. Copia el id numérico desde Meta → WhatsApp → Configuración de la API, no el número de teléfono en sí.",
       "wabaIdNotNumeric": "El ID de la cuenta de WhatsApp Business debe contener solo dígitos. Cópialo desde Meta → WhatsApp → Configuración de la API.",
       "wabaSubscribed": "La cuenta de WhatsApp Business está suscrita a esta app: los webhooks entrantes pueden entregarse.",
-      "wabaNotSubscribed": "La cuenta de WhatsApp Business no está suscrita a esta app, así que Meta no entregará webhooks entrantes. Vuelve a ingresar el token de acceso y guarda de nuevo para suscribirla."
+      "wabaNotSubscribed": "La cuenta de WhatsApp Business no está suscrita a esta app, así que Meta no entregará webhooks entrantes. Vuelve a ingresar el token de acceso y guarda de nuevo para suscribirla.",
+      "embeddedSignupTitle": "Conectar con Facebook",
+      "embeddedSignupDesc": "La forma más rápida: inicia sesión con Meta y elige o crea tu cuenta y número de WhatsApp Business. Sin copiar IDs ni tokens.",
+      "embeddedSignupButton": "Conectar WhatsApp",
+      "embeddedSignupBusy": "Conectando…",
+      "embeddedSignupCancelled": "Se canceló la configuración de WhatsApp.",
+      "embeddedSignupFailed": "No se pudo terminar de conectar WhatsApp. Inténtalo de nuevo.",
+      "embeddedSignupConnected": "WhatsApp conectado.",
+      "embeddedSignupUnsupported": "Los números que ya se usan en la app WhatsApp Business aún no son compatibles. Usa un número libre en WhatsApp o introduce los datos manualmente abajo.",
+      "embeddedSignupSdkFailed": "No se pudo cargar Facebook. Desactiva el bloqueador de anuncios para este sitio e inténtalo de nuevo.",
+      "embeddedSignupManualHint": "¿Prefieres pegar los IDs y el token tú mismo? Usa el formulario manual de abajo."
     },
     "sections": {
       "overview": "Resumen",
@@ -2891,7 +2901,10 @@
       "phoneCheckFailed": "Falló la verificación de los datos del número: {message}",
       "wabaNoApps": "La WABA no tiene apps suscritas. Vuelve a guardar la configuración para suscribirla.",
       "wabaCheckFailed": "Falló la verificación de la suscripción de la WABA: {message}",
-      "noWabaId": "No hay ningún WABA ID registrado; los webhooks no se pueden conectar sin él. Agrégalo en el formulario y vuelve a guardar."
+      "noWabaId": "No hay ningún WABA ID registrado; los webhooks no se pueden conectar sin él. Agrégalo en el formulario y vuelve a guardar.",
+      "embeddedSignupInvalid": "El registro de WhatsApp no devolvió datos de cuenta válidos. Inténtalo de nuevo.",
+      "embeddedSignupNotConfigured": "El registro de WhatsApp no está configurado en este servidor (se requieren META_APP_ID y META_APP_SECRET).",
+      "embeddedSignupExchangeFailed": "Meta no aceptó el registro. Es posible que el código haya caducado; inténtalo de nuevo."
     },
     "media": {
       "idRequired": "El ID del archivo multimedia es obligatorio",

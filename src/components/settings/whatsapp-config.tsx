@@ -17,6 +17,7 @@ import {
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { useTranslations } from 'next-intl';
+import { WhatsAppEmbeddedSignup } from './whatsapp-embedded-signup';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -598,6 +599,13 @@ export function WhatsAppConfig() {
             </div>
           </Alert>
         )}
+
+        {/* Meta Embedded Signup popup (renders only when configured) */}
+        <WhatsAppEmbeddedSignup
+          onConnected={() => {
+            if (accountId) void fetchConfig(accountId);
+          }}
+        />
 
         {/* Connection Status */}
         <Alert className="bg-card border-border">
