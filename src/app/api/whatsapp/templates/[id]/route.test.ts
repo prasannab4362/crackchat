@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 // ---------------------------------------------------------------------------
-// Regression coverage for GHSA-m4fx-g6pr-hrw8 (SEIVIO-002 / SEIVIO-003), the
+// Regression coverage for GHSA-m4fx-g6pr-hrw8 (CRACKCHAT-002 / CRACKCHAT-003), the
 // last surface named by GHSA-hxp9-37p2-rvxv.
 //
 // Both handlers reach Meta before they write anything locally, so the

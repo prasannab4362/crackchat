@@ -35,11 +35,11 @@ describe('generateApiKey', () => {
 
 describe('hashApiKey', () => {
   it('is deterministic', () => {
-    expect(hashApiKey('seivio_live_abc')).toBe(hashApiKey('seivio_live_abc'));
+    expect(hashApiKey('crackchat_live_abc')).toBe(hashApiKey('crackchat_live_abc'));
   });
 
   it('differs for different inputs', () => {
-    expect(hashApiKey('seivio_live_abc')).not.toBe(hashApiKey('seivio_live_abd'));
+    expect(hashApiKey('crackchat_live_abc')).not.toBe(hashApiKey('crackchat_live_abd'));
   });
 });
 
@@ -57,7 +57,7 @@ describe('looksLikeApiKey', () => {
 
 describe('timingSafeHexEqual', () => {
   it('is true for identical digests', () => {
-    const h = hashApiKey('seivio_live_xyz');
+    const h = hashApiKey('crackchat_live_xyz');
     expect(timingSafeHexEqual(h, h)).toBe(true);
   });
 
@@ -67,5 +67,12 @@ describe('timingSafeHexEqual', () => {
 
   it('is false (not throwing) on length mismatch', () => {
     expect(timingSafeHexEqual('ab', 'abcd')).toBe(false);
+  });
+});
+
+describe('keys issued before the rename', () => {
+  it('are still recognised', () => {
+    expect(looksLikeApiKey('seivio_live_abc')).toBe(true);
+    expect(looksLikeApiKey('seivio_live_')).toBe(false);
   });
 });

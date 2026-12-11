@@ -84,7 +84,7 @@ export async function loadSmtpConfig(
       secure,
       username: process.env.SMTP_USER || null,
       password: process.env.SMTP_PASS || null,
-      fromName: process.env.SMTP_FROM_NAME || 'Seivio CRM',
+      fromName: process.env.SMTP_FROM_NAME || 'CrackChat CRM',
       fromEmail: envFrom,
       toEmail: null,
       isEnabled: process.env.SMTP_ENABLED !== 'false',

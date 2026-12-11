@@ -294,7 +294,7 @@ export function SettingsOverview({
         })}
       </div>
 
-      {/* About Seivio */}
+      {/* About CrackChat */}
       <Card className="mt-6 flex flex-col gap-4 border-border bg-card p-5 sm:flex-row sm:items-center">
         <BrandMark className="size-12" />
         <div className="min-w-0 flex-1">

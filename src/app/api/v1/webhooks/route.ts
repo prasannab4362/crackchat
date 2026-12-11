@@ -3,7 +3,7 @@
 // POST /api/v1/webhooks — register an endpoint    (scope: webhooks:manage)
 //
 // POST returns the signing `secret` in plaintext exactly once — store
-// it to verify the `X-Seivio-Signature` on deliveries. Seivio keeps only
+// it to verify the `X-CrackChat-Signature` on deliveries. CrackChat keeps only
 // an encrypted copy and can never show it again.
 // ============================================================
 

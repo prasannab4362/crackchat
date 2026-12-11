@@ -29,7 +29,7 @@ const HIGHLIGHTS = [
 ];
 
 /**
- * Seivio auth frame: a burgundy brand panel on the left (desktop) and
+ * CrackChat auth frame: a burgundy brand panel on the left (desktop) and
  * the page's own form card on the right. The brand panel uses fixed
  * brand colours so it looks identical in light and dark mode. On mobile
  * the panel collapses to a slim header strip above the form.

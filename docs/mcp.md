@@ -1,6 +1,6 @@
 # MCP server
 
-Seivio ships a [Model Context Protocol](https://modelcontextprotocol.io)
+CrackChat ships a [Model Context Protocol](https://modelcontextprotocol.io)
 server so you can drive your CRM from AI assistants — Claude Desktop,
 Claude Code, Cursor, and any other MCP client — in natural language:
 
@@ -9,7 +9,7 @@ Claude Code, Cursor, and any other MCP client — in natural language:
 > "Send the `order_update` template to that contact."
 
 It lives in [`mcp-server/`](../mcp-server) and is published to npm as
-[`seivio-mcp`](https://www.npmjs.com/package/seivio-mcp). Under the hood
+[`crackchat-mcp`](https://www.npmjs.com/package/crackchat-mcp). Under the hood
 it's a thin wrapper over the [public API](./public-api.md), so every
 request is authenticated and scoped by your instance exactly like any
 other API call.
@@ -24,12 +24,12 @@ other API call.
    ```jsonc
    {
      "mcpServers": {
-       "Seivio": {
+       "CrackChat": {
          "command": "npx",
-         "args": ["-y", "seivio-mcp"],
+         "args": ["-y", "crackchat-mcp"],
          "env": {
-           "SEIVIO_BASE_URL": "https://crm.example.com",
-           "SEIVIO_API_KEY": "seivio_live_xxxxxxxxxxxxxxxxxxxxxxxx"
+           "CRACKCHAT_BASE_URL": "https://crm.example.com",
+           "CRACKCHAT_API_KEY": "crackchat_live_xxxxxxxxxxxxxxxxxxxxxxxx"
          }
        }
      }
@@ -37,8 +37,8 @@ other API call.
    ```
 
 That's **read-only** — the safe default. To let the assistant change
-data or send messages, add `"SEIVIO_ENABLE_WRITES": "true"` (and
-`"SEIVIO_ENABLE_BROADCASTS": "true"` for mass sends) to `env`.
+data or send messages, add `"CRACKCHAT_ENABLE_WRITES": "true"` (and
+`"CRACKCHAT_ENABLE_BROADCASTS": "true"` for mass sends) to `env`.
 
 ## What it exposes
 

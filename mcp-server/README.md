@@ -1,7 +1,7 @@
-# Seivio MCP server
+# CrackChat MCP server
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for
-**[Seivio](https://github.com/prasannab4362/wacrm)** — the self-hostable
+**[CrackChat](https://github.com/prasannab4362/crackchat)** — the self-hostable
 WhatsApp CRM. It lets MCP clients (Claude Desktop, Claude Code, Cursor,
 and others) drive your CRM in natural language:
 
@@ -9,13 +9,13 @@ and others) drive your CRM in natural language:
 > "Find the contact for +1 415 555 0123 and show the last few messages."
 > "Draft and send an order-update template to Jane."
 
-It's a thin wrapper over Seivio's public [`/api/v1`](../docs/public-api.md)
+It's a thin wrapper over CrackChat's public [`/api/v1`](../docs/public-api.md)
 REST API. All auth, scoping, and rate limiting are enforced by your
-Seivio instance — this server just exposes the API as MCP tools.
+CrackChat instance — this server just exposes the API as MCP tools.
 
 ## Prerequisites
 
-1. A running Seivio instance (your own self-hosted deploy).
+1. A running CrackChat instance (your own self-hosted deploy).
 2. An API key: in the dashboard go to **Settings → API keys → New API
    key** and grant only the scopes you need. The key is shown once.
 
@@ -26,10 +26,10 @@ write guards:
 
 | Variable                  | Required | Purpose                                                        |
 | ------------------------- | -------- | -------------------------------------------------------------- |
-| `SEIVIO_BASE_URL`          | yes      | Your instance URL, e.g. `https://crm.example.com`              |
-| `SEIVIO_API_KEY`           | yes      | An API key from the dashboard                                  |
-| `SEIVIO_ENABLE_WRITES`     | no       | `true` to expose contact writes + message sending             |
-| `SEIVIO_ENABLE_BROADCASTS` | no       | `true` to expose mass broadcasts (needs `SEIVIO_ENABLE_WRITES`) |
+| `CRACKCHAT_BASE_URL`          | yes      | Your instance URL, e.g. `https://crm.example.com`              |
+| `CRACKCHAT_API_KEY`           | yes      | An API key from the dashboard                                  |
+| `CRACKCHAT_ENABLE_WRITES`     | no       | `true` to expose contact writes + message sending             |
+| `CRACKCHAT_ENABLE_BROADCASTS` | no       | `true` to expose mass broadcasts (needs `CRACKCHAT_ENABLE_WRITES`) |
 
 ### Claude Desktop / Claude Code / Cursor
 
@@ -39,12 +39,12 @@ Add to your MCP client config (e.g. `claude_desktop_config.json`, or
 ```jsonc
 {
   "mcpServers": {
-    "Seivio": {
+    "CrackChat": {
       "command": "npx",
-      "args": ["-y", "seivio-mcp"],
+      "args": ["-y", "crackchat-mcp"],
       "env": {
-        "SEIVIO_BASE_URL": "https://crm.example.com",
-        "SEIVIO_API_KEY": "seivio_live_xxxxxxxxxxxxxxxxxxxxxxxx"
+        "CRACKCHAT_BASE_URL": "https://crm.example.com",
+        "CRACKCHAT_API_KEY": "crackchat_live_xxxxxxxxxxxxxxxxxxxxxxxx"
       }
     }
   }
@@ -56,10 +56,10 @@ assistant change data or send messages, add the write guards:
 
 ```jsonc
 "env": {
-  "SEIVIO_BASE_URL": "https://crm.example.com",
-  "SEIVIO_API_KEY": "seivio_live_xxxxxxxxxxxxxxxxxxxxxxxx",
-  "SEIVIO_ENABLE_WRITES": "true",
-  "SEIVIO_ENABLE_BROADCASTS": "true"
+  "CRACKCHAT_BASE_URL": "https://crm.example.com",
+  "CRACKCHAT_API_KEY": "crackchat_live_xxxxxxxxxxxxxxxxxxxxxxxx",
+  "CRACKCHAT_ENABLE_WRITES": "true",
+  "CRACKCHAT_ENABLE_BROADCASTS": "true"
 }
 ```
 
@@ -89,8 +89,8 @@ the server layers three guards:
 
 1. **Read-only by default.** Write and broadcast tools are not even
    registered — the model can't see them — unless you opt in via
-   `SEIVIO_ENABLE_WRITES` / `SEIVIO_ENABLE_BROADCASTS`.
-2. **API-key scopes.** Whatever the guards allow, your Seivio instance
+   `CRACKCHAT_ENABLE_WRITES` / `CRACKCHAT_ENABLE_BROADCASTS`.
+2. **API-key scopes.** Whatever the guards allow, your CrackChat instance
    still enforces the key's scopes. A call without the right scope
    returns a clean `forbidden` error. Issue a read-only key for a
    read-only assistant.
@@ -111,4 +111,4 @@ Logs go to **stderr** — stdout is reserved for the MCP protocol.
 
 ## License
 
-MIT — same as Seivio.
+MIT — same as CrackChat.

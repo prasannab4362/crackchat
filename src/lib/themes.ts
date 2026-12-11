@@ -14,7 +14,7 @@
  */
 
 export const THEME_IDS = [
-  "seivio",
+  "crackchat",
   "violet",
   "emerald",
   "cobalt",
@@ -24,9 +24,9 @@ export const THEME_IDS = [
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
-export const DEFAULT_THEME: ThemeId = "seivio";
+export const DEFAULT_THEME: ThemeId = "crackchat";
 
-export const STORAGE_KEY = "seivio.theme";
+export const STORAGE_KEY = "crackchat.theme";
 
 /**
  * MODE — the light/dark dimension, orthogonal to the accent theme.
@@ -34,7 +34,7 @@ export const STORAGE_KEY = "seivio.theme";
  * The CSS variables live in `src/app/globals.css` under
  * `html[data-mode="..."]` blocks (neutral surfaces only). Applied
  * at runtime via `document.documentElement.dataset.mode`. Light
- * (Seivio cream) is the brand default; dark is a burgundy-tinted
+ * (CrackChat cream) is the brand default; dark is a burgundy-tinted
  * night mode.
  *
  * Persisted under its own localStorage key so it composes freely
@@ -46,7 +46,7 @@ export type Mode = (typeof MODES)[number];
 
 export const DEFAULT_MODE: Mode = "light";
 
-export const MODE_STORAGE_KEY = "seivio.mode";
+export const MODE_STORAGE_KEY = "crackchat.mode";
 
 export function isMode(value: unknown): value is Mode {
   return (
@@ -69,8 +69,8 @@ export interface ThemeMeta {
 
 export const THEMES: ReadonlyArray<ThemeMeta> = [
   {
-    id: "seivio",
-    name: "Seivio",
+    id: "crackchat",
+    name: "CrackChat",
     tagline: "The default — burgundy, cream and dusty pink.",
     swatch: "#7b1e3a",
   },

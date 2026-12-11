@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 import { BRAND } from "@/config/brand";
 
 /**
- * Seivio logo mark — a burgundy rounded square holding a cream speech
- * bubble with a dusty-pink "S" swirl. Pure SVG with fixed brand colours
+ * CrackChat logo mark — a burgundy rounded square holding a cream speech
+ * bubble with a dusty-pink "C" swirl. Pure SVG with fixed brand colours
  * so it reads the same in light and dark mode and on any accent theme.
  * `src/app/icon.tsx` draws the same mark for the favicon.
  */
@@ -28,7 +28,7 @@ export function BrandMark({
         fill={cream}
       />
       <path
-        d="M19.2 10.6c-.6-.5-1.5-.8-2.6-.8-1.8 0-3 .9-3 2.2 0 1.2.9 1.7 2.5 2.1 1.1.3 1.5.5 1.5 1 0 .5-.6.9-1.5.9-.9 0-1.7-.3-2.3-.9"
+        d="M19 11.2a3.8 3.8 0 1 0 0 5.2"
         fill="none"
         stroke={dustyPink}
         strokeWidth="1.8"

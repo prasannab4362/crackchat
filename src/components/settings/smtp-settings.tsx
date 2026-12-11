@@ -31,7 +31,7 @@ export function SmtpSettings() {
   const [secure, setSecure] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [fromName, setFromName] = useState('Seivio AI Assistant');
+  const [fromName, setFromName] = useState('CrackChat AI Assistant');
   const [fromEmail, setFromEmail] = useState('');
   const [toEmail, setToEmail] = useState('');
   const [idleTimeoutMinutes, setIdleTimeoutMinutes] = useState(15);
@@ -52,7 +52,7 @@ export function SmtpSettings() {
         setPort(c.port ?? 587);
         setSecure(c.secure ?? false);
         setUsername(c.username ?? '');
-        setFromName(c.fromName ?? 'Seivio AI Assistant');
+        setFromName(c.fromName ?? 'CrackChat AI Assistant');
         setFromEmail(c.fromEmail ?? '');
         setToEmail(c.toEmail ?? '');
         setIdleTimeoutMinutes(c.idleTimeoutMinutes ?? 15);

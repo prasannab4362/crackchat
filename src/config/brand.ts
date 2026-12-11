@@ -1,12 +1,12 @@
 /**
- * Seivio brand configuration — the single source of truth for the
+ * CrackChat brand configuration — the single source of truth for the
  * product name, palette and credits.
  *
  * Anything user-visible that names the product in code (metadata,
  * logo, auth screens, sidebar, credits) reads from here, so a future
  * rename is a one-file change. UI copy that lives in the i18n
  * catalogues (`messages/*.json`) spells the name out literally —
- * search for "Seivio" there when renaming.
+ * search for "CrackChat" there when renaming.
  */
 
 export interface BrandCreator {
@@ -16,15 +16,15 @@ export interface BrandCreator {
 }
 
 export const BRAND = {
-  name: "Seivio",
+  name: "CrackChat",
   tagline: "The WhatsApp CRM for teams that care about every conversation.",
   description:
-    "Seivio is a WhatsApp CRM — shared inbox, contacts, sales pipelines, broadcasts, automations and an AI reply assistant on the official WhatsApp Business API.",
+    "CrackChat is a WhatsApp CRM — shared inbox, contacts, sales pipelines, broadcasts, automations and an AI reply assistant on the official WhatsApp Business API.",
 
   /**
    * Brand palette. Burgundy is the primary, cream the light surface,
    * dusty pink the soft accent. The CSS tokens in `globals.css`
-   * (`html[data-theme="seivio"]` + the MODE blocks) mirror these.
+   * (`html[data-theme="crackchat"]` + the MODE blocks) mirror these.
    */
   colors: {
     burgundy: "#7B1E3A",
@@ -36,7 +36,7 @@ export const BRAND = {
     dustyPinkSoft: "#EED5DA",
   },
 
-  /** Designers of Seivio — shown as "Designed by Pranash & Prasanna B". */
+  /** Designers of CrackChat — shown as "Designed by Pranash & Prasanna B". */
   creators: [
     {
       name: "Pranash",

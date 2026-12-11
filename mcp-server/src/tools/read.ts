@@ -9,18 +9,18 @@
 
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { SeivioClient } from '../client.js';
+import type { CrackChatClient } from '../client.js';
 import { handle, jsonResult } from './shared.js';
 
 const READ_ONLY = { readOnlyHint: true, openWorldHint: true } as const;
 
-export function registerReadTools(server: McpServer, client: SeivioClient): void {
+export function registerReadTools(server: McpServer, client: CrackChatClient): void {
   server.registerTool(
     'whoami',
     {
       title: 'Who am I',
       description:
-        'Verify the API key and show which Seivio account it is bound to and what scopes it carries. Call this first to discover what actions are possible.',
+        'Verify the API key and show which CrackChat account it is bound to and what scopes it carries. Call this first to discover what actions are possible.',
       inputSchema: {},
       annotations: { ...READ_ONLY, title: 'Who am I' },
     },

@@ -1,8 +1,8 @@
 {
-  "name": "seivio",
+  "name": "crackchat",
   "version": "0.8.0",
   "private": true,
-  "description": "Seivio — the WhatsApp CRM for teams that care about every conversation: shared inbox, contacts, sales pipelines, broadcasts, no-code automations and an AI reply assistant. Built on Next.js and Supabase.",
+  "description": "CrackChat — the WhatsApp CRM for teams that care about every conversation: shared inbox, contacts, sales pipelines, broadcasts, no-code automations and an AI reply assistant. Built on Next.js and Supabase.",
   "license": "MIT",
   "author": "Prasanna B (https://github.com/prasannab4362)",
   "contributors": [
@@ -15,16 +15,16 @@
       "url": "https://github.com/prasannab4362"
     }
   ],
-  "homepage": "https://github.com/prasannab4362/wacrm",
+  "homepage": "https://github.com/prasannab4362/crackchat",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/prasannab4362/wacrm.git"
+    "url": "git+https://github.com/prasannab4362/crackchat.git"
   },
   "bugs": {
-    "url": "https://github.com/prasannab4362/wacrm/issues"
+    "url": "https://github.com/prasannab4362/crackchat/issues"
   },
   "keywords": [
-    "seivio",
+    "crackchat",
     "crm",
     "whatsapp",
     "whatsapp-business-api",

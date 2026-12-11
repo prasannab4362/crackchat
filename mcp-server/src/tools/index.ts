@@ -5,13 +5,13 @@
 // ============================================================
 
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { SeivioClient } from '../client.js';
+import type { CrackChatClient } from '../client.js';
 import type { Config } from '../config.js';
 import { registerReadTools } from './read.js';
 import { registerWriteTools } from './write.js';
 import { registerBroadcastTools } from './broadcast.js';
 
-export function registerTools(server: McpServer, client: SeivioClient, config: Config): string[] {
+export function registerTools(server: McpServer, client: CrackChatClient, config: Config): string[] {
   const enabled: string[] = ['read'];
   registerReadTools(server, client);
 

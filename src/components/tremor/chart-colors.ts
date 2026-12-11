@@ -14,7 +14,7 @@
 export type ColorUtility = "bg" | "stroke" | "fill" | "text"
 
 export const chartColors = {
-  // Seivio brand series — follow the active theme tokens (burgundy
+  // CrackChat brand series — follow the active theme tokens (burgundy
   // primary, dusty-pink chart-2) so charts match light and dark mode.
   brand: {
     bg: "bg-primary",

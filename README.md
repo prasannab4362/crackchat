@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./public/seivio-logo.svg" alt="Seivio" width="96" height="96">
+  <img src="./public/crackchat-logo.svg" alt="CrackChat" width="96" height="96">
 </p>
 
-<h1 align="center">Seivio</h1>
+<h1 align="center">CrackChat</h1>
 
 <p align="center">
   <strong>The WhatsApp CRM for teams that care about every conversation.</strong><br>
@@ -23,7 +23,7 @@
 
 ---
 
-## What Seivio does
+## What CrackChat does
 
 - **Shared inbox** on the official WhatsApp Business API — many agents on
   one number, per-conversation assignment, status and notes.
@@ -39,7 +39,7 @@
 - **Team accounts** — owner / admin / agent / viewer roles, invite links.
 - **Public REST API** (`/api/v1`) with scoped API keys and signed outbound
   webhooks — see [docs/public-api.md](./docs/public-api.md).
-- **MCP server** — drive Seivio from Claude, Cursor and other AI
+- **MCP server** — drive CrackChat from Claude, Cursor and other AI
   assistants — see [docs/mcp.md](./docs/mcp.md).
 
 ## Brand
@@ -52,14 +52,14 @@
 
 The palette, product name and credits live in one file:
 [`src/config/brand.ts`](./src/config/brand.ts). Theme tokens are in
-[`src/app/globals.css`](./src/app/globals.css) (`html[data-theme="seivio"]`
+[`src/app/globals.css`](./src/app/globals.css) (`html[data-theme="crackchat"]`
 plus the light / dark mode blocks). Light (cream) is the default mode.
 
 ## Quick start (local)
 
 ```bash
-git clone https://github.com/prasannab4362/wacrm.git
-cd wacrm
+git clone https://github.com/prasannab4362/crackchat.git
+cd crackchat
 npm install
 cp .env.local.example .env.local   # fill in Supabase + Meta values
 npx supabase login
@@ -78,7 +78,7 @@ To receive WhatsApp webhooks locally, expose the dev server with
 ## Deploy
 
 Step-by-step Hostinger guide: **[docs/deploy-hostinger.md](./docs/deploy-hostinger.md)**.
-Seivio runs anywhere Node.js 22+ runs (Hostinger, Vercel, Railway, a VPS).
+CrackChat runs anywhere Node.js 22+ runs (Hostinger, Vercel, Railway, a VPS).
 For containers see [docs/docker.md](./docs/docker.md).
 
 ## Documentation
@@ -107,8 +107,8 @@ For containers see [docs/docker.md](./docs/docker.md).
 
 ## Credits & license
 
-Seivio is designed by Pranash and Prasanna B and is based on the
+CrackChat is designed by Pranash and Prasanna B and is based on the
 open-source [wacrm](https://github.com/ArnasDon/wacrm) template by
 Arnas Donauskas, used under the MIT License. Thanks to the wacrm project
-for the foundation. Seivio's changes are © 2026 Pranash and Prasanna B,
+for the foundation. CrackChat's changes are © 2026 Pranash and Prasanna B,
 also under [MIT](./LICENSE).

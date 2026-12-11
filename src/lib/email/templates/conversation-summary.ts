@@ -69,7 +69,7 @@ export function renderConversationSummaryHtml(
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td>
-                    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #D8A7B1; text-transform: uppercase;">Seivio CRM · AI Conversation Summary</span>
+                    <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #D8A7B1; text-transform: uppercase;">CrackChat CRM · AI Conversation Summary</span>
                     <h1 style="margin: 6px 0 0 0; font-size: 20px; font-weight: 700; color: #FFFFFF;">${escapeHtml(data.customerName)}</h1>
                     <p style="margin: 4px 0 0 0; font-size: 13px; color: #F7F0E6; opacity: 0.9;">WhatsApp: ${escapeHtml(data.customerPhone)}${data.customerWaUsername ? ` (@${escapeHtml(data.customerWaUsername)})` : ''}</p>
                   </td>
@@ -156,7 +156,7 @@ export function renderConversationSummaryHtml(
               <!-- Action Button -->
               <div style="text-align: center; margin-top: 30px; margin-bottom: 10px;">
                 ${data.truncated ? '<p>This summary covers recent messages. Older messages or parts of long messages were omitted.</p>' : ''}
-                <a href="${escapeHtml(inboxUrl)}" target="_blank" style="display: inline-block; background-color: #7B1E3A; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; padding: 12px 28px; border-radius: 6px; box-shadow: 0 2px 4px rgba(123, 30, 58, 0.2);">Open Conversation in Seivio Inbox →</a>
+                <a href="${escapeHtml(inboxUrl)}" target="_blank" style="display: inline-block; background-color: #7B1E3A; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none; padding: 12px 28px; border-radius: 6px; box-shadow: 0 2px 4px rgba(123, 30, 58, 0.2);">Open Conversation in CrackChat Inbox →</a>
               </div>
 
             </td>
@@ -165,7 +165,7 @@ export function renderConversationSummaryHtml(
           <!-- Footer -->
           <tr>
             <td style="background-color: #FAF5EE; padding: 16px 30px; text-align: center; border-top: 1px solid #EADBCE; font-size: 12px; color: #8C7E7E;">
-              Generated automatically by Seivio WhatsApp CRM AI Assistant.
+              Generated automatically by CrackChat WhatsApp CRM AI Assistant.
             </td>
           </tr>
 
@@ -183,7 +183,7 @@ export function renderConversationSummaryPlainText(
 ): string {
   const inboxUrl = new URL(conversationHref(data.conversationId), siteUrl).href
 
-  return `[SEIVIO CRM] NEW CONVERSATION SUMMARY
+  return `[CRACKCHAT CRM] NEW CONVERSATION SUMMARY
 ==================================================
 Customer: ${data.customerName} (${data.customerPhone})
 Finished: ${data.finishedAt}
@@ -206,7 +206,7 @@ ${data.decisions}
 5. FINAL OUTCOME & NEXT STEPS:
 ${data.outcome}
 
-View full chat in Seivio Inbox:
+View full chat in CrackChat Inbox:
 ${inboxUrl}
 `
 }

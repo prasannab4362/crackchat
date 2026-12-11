@@ -51,9 +51,9 @@ docker build \
   --build-arg NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co \
   --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key \
   --build-arg NEXT_PUBLIC_SITE_URL=https://crm.example.com \
-  -t Seivio .
+  -t CrackChat .
 
-docker run -d --env-file .env.local -e PORT=3000 -p 3000:3000 Seivio
+docker run -d --env-file .env.local -e PORT=3000 -p 3000:3000 CrackChat
 ```
 
 ## Notes

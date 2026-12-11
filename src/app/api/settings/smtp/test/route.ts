@@ -60,16 +60,16 @@ export async function POST(request: Request) {
     // 3. Dispatch test email
     const sendResult = await sendEmail(testConfig, {
       to: toEmail,
-      subject: '[Seivio CRM] SMTP Configuration Test Email',
-      text: 'Congratulations! Your SMTP settings in Seivio are correctly configured and working.',
+      subject: '[CrackChat CRM] SMTP Configuration Test Email',
+      text: 'Congratulations! Your SMTP settings in CrackChat are correctly configured and working.',
       html: `
         <div style="font-family: sans-serif; padding: 20px; background-color: #F7F0E6; color: #2D2526;">
           <div style="max-width: 500px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 8px; border: 1px solid #EADBCE;">
-            <h2 style="color: #7B1E3A; margin-top: 0;">Seivio CRM · SMTP Test</h2>
-            <p>Congratulations! Your SMTP settings in Seivio are correctly configured.</p>
+            <h2 style="color: #7B1E3A; margin-top: 0;">CrackChat CRM · SMTP Test</h2>
+            <p>Congratulations! Your SMTP settings in CrackChat are correctly configured.</p>
             <p style="font-size: 13px; color: #6E5D5F;">Future customer AI conversation summaries will be sent to this email address.</p>
             <hr style="border: none; border-top: 1px solid #EADBCE; margin: 20px 0;">
-            <p style="font-size: 11px; color: #8C7E7E; margin-bottom: 0;">Sent automatically from your Seivio deployment.</p>
+            <p style="font-size: 11px; color: #8C7E7E; margin-bottom: 0;">Sent automatically from your CrackChat deployment.</p>
           </div>
         </div>
       `,

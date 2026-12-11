@@ -12,7 +12,7 @@ If you witness or experience behaviour that violates the Code, please
 report it privately to the project maintainers:
 
 - Message the maintainers on GitHub — [Prasanna B](https://github.com/prasannab4362)
-  or [Pranash](https://github.com/PRANASH-R) — with `[Seivio conduct]` in
+  or [Pranash](https://github.com/PRANASH-R) — with `[CrackChat conduct]` in
   the subject.
 
 Reports are handled confidentially. Expect an acknowledgement within

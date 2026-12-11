@@ -1,22 +1,22 @@
 // ============================================================
-// Seivio public API client.
+// CrackChat public API client.
 //
 // A thin wrapper over the `/api/v1` REST surface. It attaches the
 // bearer key, unwraps the `{ data }` / `{ error }` envelope, and
-// turns API failures into a typed SeivioApiError the tools can render
+// turns API failures into a typed CrackChatApiError the tools can render
 // cleanly. Nothing here knows about MCP — it's just the CRM API.
 // ============================================================
 
 import type { Config } from './config.js';
 
-/** A structured error from the Seivio API envelope (`{ error: { code, message } }`). */
-export class SeivioApiError extends Error {
+/** A structured error from the CrackChat API envelope (`{ error: { code, message } }`). */
+export class CrackChatApiError extends Error {
   readonly status: number;
   readonly code: string;
 
   constructor(status: number, code: string, message: string) {
     super(message);
-    this.name = 'SeivioApiError';
+    this.name = 'CrackChatApiError';
     this.status = status;
     this.code = code;
   }
@@ -27,7 +27,7 @@ export interface Paginated<T> {
   next_cursor: string | null;
 }
 
-export class SeivioClient {
+export class CrackChatClient {
   private readonly baseUrl: string;
   private readonly apiKey: string;
 
@@ -66,10 +66,10 @@ export class SeivioClient {
         body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
       });
     } catch (err) {
-      throw new SeivioApiError(
+      throw new CrackChatApiError(
         0,
         'network_error',
-        `Could not reach Seivio at ${this.baseUrl}: ${(err as Error).message}`,
+        `Could not reach CrackChat at ${this.baseUrl}: ${(err as Error).message}`,
       );
     }
 
@@ -82,7 +82,7 @@ export class SeivioClient {
       } catch {
         // Non-JSON body (e.g. an upstream proxy error page).
         if (!res.ok) {
-          throw new SeivioApiError(res.status, 'internal', text.slice(0, 500));
+          throw new CrackChatApiError(res.status, 'internal', text.slice(0, 500));
         }
       }
     }
@@ -95,7 +95,7 @@ export class SeivioClient {
         const retryAfter = res.headers.get('Retry-After');
         if (retryAfter) message += ` (retry after ${retryAfter}s)`;
       }
-      throw new SeivioApiError(res.status, code, message);
+      throw new CrackChatApiError(res.status, code, message);
     }
 
     const envelope = payload as { data: T; meta?: { next_cursor: string | null } };

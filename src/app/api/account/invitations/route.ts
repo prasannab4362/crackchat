@@ -71,7 +71,7 @@ const t = getT("Api");
 //   surface should set this to their canonical hostnames; everyone
 //   else gets today's permissive behavior.
 //
-// Seivio: the last-resort fallback is localhost rather than any
+// CrackChat: the last-resort fallback is localhost rather than any
 // public domain, so an invite token is never published under a host
 // we don't control. Production deploys set `NEXT_PUBLIC_SITE_URL`
 // (see .env.local.example), which short-circuits this chain.

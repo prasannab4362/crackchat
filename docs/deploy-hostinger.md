@@ -1,6 +1,6 @@
-# Deploy Seivio on Hostinger
+# Deploy CrackChat on Hostinger
 
-This guide takes Seivio from your GitHub repo to a live HTTPS URL on
+This guide takes CrackChat from your GitHub repo to a live HTTPS URL on
 Hostinger's managed Node.js hosting. The database stays on Supabase;
 Hostinger only runs the Next.js app.
 
@@ -11,8 +11,8 @@ Hostinger only runs the Next.js app.
 - The Supabase project already migrated (`npx supabase db push --remote`
   shows every migration in both columns of
   `npx supabase migration list --remote`).
-- Your code pushed to GitHub (`prasannab4362/wacrm`, branch `main`).
-- A domain or subdomain for the app, e.g. `app.seivio.com`.
+- Your code pushed to GitHub (`prasannab4362/crackchat`, branch `main`).
+- A domain or subdomain for the app, e.g. `app.example.com`.
 
 ## 1. Create the Node.js app
 
@@ -58,10 +58,10 @@ noted below.
 | `ENCRYPTION_KEY` | **same value as local** — changing it orphans saved WhatsApp tokens |
 | `META_APP_SECRET` | Meta App → App Settings → Basic |
 | `META_APP_ID` | Meta App → App Settings → Basic (needed for image-header templates) |
-| `NEXT_PUBLIC_SITE_URL` | `https://app.seivio.com` (your real URL, no trailing slash) |
+| `NEXT_PUBLIC_SITE_URL` | `https://app.example.com` (your real URL, no trailing slash) |
 | `NEXT_PUBLIC_APP_LOCALE` | `en` |
 | `AUTOMATION_CRON_SECRET` | a long random secret shared by this deployment and its scheduler |
-| `ALLOWED_INVITE_HOSTS` | optional — `app.seivio.com` |
+| `ALLOWED_INVITE_HOSTS` | optional — `app.example.com` |
 
 Do **not** set `WHATSAPP_TEMPLATES_DRY_RUN` or `ALLOWED_DEV_ORIGINS` in
 production.
@@ -74,18 +74,18 @@ changing any of them.
 1. Attach your domain to the app in hPanel.
 2. Enable the free SSL certificate. Meta only delivers webhooks to
    HTTPS URLs.
-3. Deploy, then open `https://app.seivio.com/login` — you should see the
-   Seivio sign-in screen.
+3. Deploy, then open `https://app.example.com/login` — you should see the
+   CrackChat sign-in screen.
 
 ## 4. Supabase auth URLs
 
 Supabase → **Authentication → URL Configuration**:
 
-- **Site URL:** `https://app.seivio.com`
-- **Redirect URLs:** add `https://app.seivio.com/auth/callback`
+- **Site URL:** `https://app.example.com`
+- **Redirect URLs:** add `https://app.example.com/auth/callback`
 
 Optional branding: **Authentication → Email Templates** (change the
-wording to "Seivio") and **Authentication → SMTP** (send from your own
+wording to "CrackChat") and **Authentication → SMTP** (send from your own
 address instead of Supabase's default sender). See
 [auth-emails.md](./auth-emails.md).
 
@@ -93,8 +93,8 @@ address instead of Supabase's default sender). See
 
 Meta for Developers → your app → **WhatsApp → Configuration → Webhook**:
 
-- **Callback URL:** `https://app.seivio.com/api/whatsapp/webhook`
-- **Verify token:** the one saved in Seivio → Settings → WhatsApp
+- **Callback URL:** `https://app.example.com/api/whatsapp/webhook`
+- **Verify token:** the one saved in CrackChat → Settings → WhatsApp
 - **Webhook fields:** subscribe `messages` (required);
   `message_template_status_update` and
   `message_template_quality_update` (recommended).
@@ -112,18 +112,18 @@ temporary token.
 Schedule separate requests every minute for automation waits, flow timeouts, and AI summaries. Each request sends the `x-cron-secret` header.
 
 ```
-GET https://app.seivio.com/api/automations/cron
-GET https://app.seivio.com/api/flows/cron
-GET https://app.seivio.com/api/summaries/cron
+GET https://app.example.com/api/automations/cron
+GET https://app.example.com/api/flows/cron
+GET https://app.example.com/api/summaries/cron
 Header: x-cron-secret: <AUTOMATION_CRON_SECRET>
 ```
 
 Use hPanel → **Advanced → Cron Jobs** if your plan offers it:
 
 ```bash
-curl -fsS -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" https://app.seivio.com/api/automations/cron
-curl -fsS -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" https://app.seivio.com/api/flows/cron
-curl -fsS -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" https://app.seivio.com/api/summaries/cron
+curl -fsS -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" https://app.example.com/api/automations/cron
+curl -fsS -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" https://app.example.com/api/flows/cron
+curl -fsS -H "x-cron-secret: ${AUTOMATION_CRON_SECRET}" https://app.example.com/api/summaries/cron
 ```
 
 Set `AUTOMATION_CRON_SECRET` in the scheduler's environment or use a scheduler that stores the header as a secret. Allow up to 90 seconds for the summary request. The summary endpoint returns HTTP 401 for a wrong secret, HTTP 503 when the server secret is missing, and HTTP 200 with `queued` and `outcomes` when a run succeeds. A successful run can have an empty queue. Verify actual delivery in the configured test inbox.
@@ -132,7 +132,7 @@ Enable **Settings → Email** for accounts that should receive idle summaries. A
 
 ## 7. Smoke test
 
-1. Sign in at `https://app.seivio.com`.
+1. Sign in at `https://app.example.com`.
 2. Settings → WhatsApp shows **Connected**.
 3. Send "hello" from a phone to your business number — it appears in the
    Inbox within a few seconds.

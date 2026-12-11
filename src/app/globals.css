@@ -66,8 +66,8 @@
  *
  *   1. MODE   (light / dark)  → neutral surfaces. Selected with
  *      `document.documentElement.dataset.mode`. Defaults to light
- *      (Seivio cream).
- *   2. ACCENT (seivio / …)    → the primary color only. Selected
+ *      (CrackChat cream).
+ *   2. ACCENT (crackchat / …)    → the primary color only. Selected
  *      with `document.documentElement.dataset.theme`.
  *
  * The two compose: any accent works in either mode. Neutral
@@ -77,7 +77,7 @@
  * --sidebar-ring) live in the ACCENT blocks. They set disjoint
  * variables, so cascade order between them doesn't matter.
  *
- * `:root` carries the light-mode + seivio defaults so a visitor
+ * `:root` carries the light-mode + crackchat defaults so a visitor
  * renders correctly before JS runs; the boot script in
  * layout.tsx replays the saved mode + accent before first paint.
  *
@@ -91,9 +91,9 @@
 
 /* ---- MODE: neutral surfaces ---- */
 
-/* Seivio neutrals. Light = cream paper with burgundy-brown ink (the
+/* CrackChat neutrals. Light = cream paper with burgundy-brown ink (the
  * brand default). Dark = burgundy-tinted night with cream ink. Both
- * are warm-tinted so every accent theme still sits on Seivio surfaces.
+ * are warm-tinted so every accent theme still sits on CrackChat surfaces.
  * Palette source of truth: src/config/brand.ts. */
 
 html[data-mode="dark"] {
@@ -165,11 +165,11 @@ html[data-mode="light"] {
 
 /* ---- ACCENT: primary color ---- */
 
-/* Seivio — the brand default. Burgundy primary with dusty-pink
+/* CrackChat — the brand default. Burgundy primary with dusty-pink
  * secondary series. In dark mode burgundy is too dim against the night
  * surfaces, so the primary lifts to a dusty rose with burgundy ink. */
 :root,
-html[data-theme="seivio"] {
+html[data-theme="crackchat"] {
   --primary: #7b1e3a;
   --primary-foreground: #fffbf5;
   --primary-hover: #8f2a49;
@@ -183,7 +183,7 @@ html[data-theme="seivio"] {
   --sidebar-ring: #7b1e3a;
 }
 
-html[data-theme="seivio"][data-mode="dark"] {
+html[data-theme="crackchat"][data-mode="dark"] {
   --primary: #d27a8e;
   --primary-foreground: #2a0e17;
   --primary-hover: #dc93a3;
