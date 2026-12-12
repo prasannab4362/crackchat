@@ -35,8 +35,6 @@ const metadata: Metadata = {
     template: `%s — ${BRAND.name}`,
   },
   applicationName: BRAND.name,
-  authors: BRAND.creators.map((c) => ({ name: c.name, url: c.github })),
-  creator: BRAND.creators.map((c) => c.name).join(" & "),
   publisher: BRAND.name,
   robots: {
     index: false,

@@ -10,8 +10,6 @@
 </p>
 
 <p align="center">
-  Designed by <a href="https://github.com/PRANASH-R"><strong>Pranash</strong></a>
-  &amp; <a href="https://github.com/prasannab4362"><strong>Prasanna B</strong></a><br>
   Based on <a href="https://github.com/ArnasDon/wacrm">wacrm</a> by Arnas Donauskas
 </p>
 
@@ -98,17 +96,10 @@ For containers see [docs/docker.md](./docs/docker.md).
 - **Data** — Supabase (Postgres + Auth + Storage + Realtime + RLS).
 - **WhatsApp** — Meta Cloud API (official WhatsApp Business API).
 
-## Designed by
-
-| | |
-|---|---|
-| **Pranash** | [github.com/PRANASH-R](https://github.com/PRANASH-R) |
-| **Prasanna B** | [github.com/prasannab4362](https://github.com/prasannab4362) |
-
 ## Credits & license
 
-CrackChat is designed by Pranash and Prasanna B and is based on the
+CrackChat is based on the
 open-source [wacrm](https://github.com/ArnasDon/wacrm) template by
 Arnas Donauskas, used under the MIT License. Thanks to the wacrm project
-for the foundation. CrackChat's changes are © 2026 Pranash and Prasanna B,
-also under [MIT](./LICENSE).
+for the foundation. CrackChat's own changes are also under
+[MIT](./LICENSE).

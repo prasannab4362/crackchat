@@ -1,19 +1,13 @@
 /**
  * CrackChat brand configuration — the single source of truth for the
- * product name, palette and credits.
+ * product name and palette.
  *
  * Anything user-visible that names the product in code (metadata,
- * logo, auth screens, sidebar, credits) reads from here, so a future
+ * logo, auth screens, sidebar) reads from here, so a future
  * rename is a one-file change. UI copy that lives in the i18n
  * catalogues (`messages/*.json`) spells the name out literally —
  * search for "CrackChat" there when renaming.
  */
-
-export interface BrandCreator {
-  name: string;
-  github: string;
-  handle: string;
-}
 
 export const BRAND = {
   name: "CrackChat",
@@ -35,18 +29,4 @@ export const BRAND = {
     dustyPink: "#D8A7B1",
     dustyPinkSoft: "#EED5DA",
   },
-
-  /** Designers of CrackChat — shown as "Designed by Pranash & Prasanna B". */
-  creators: [
-    {
-      name: "Pranash",
-      github: "https://github.com/PRANASH-R",
-      handle: "PRANASH-R",
-    },
-    {
-      name: "Prasanna B",
-      github: "https://github.com/prasannab4362",
-      handle: "prasannab4362",
-    },
-  ] as const satisfies readonly BrandCreator[],
 } as const;

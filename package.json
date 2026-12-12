@@ -64,7 +64,7 @@
     "date-fns": "^4.4.0",
     "lucide-react": "^1.55.0",
     "next": "16.4.6",
-    "next-intl": "^4.14.9",
+    "next-intl": "^4.17.2",
     "nodemailer": "^10.6.6",
     "opus-recorder": "^8.0.5",
     "react": "19.2.4",

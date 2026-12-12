@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import type { AccountRole } from "@/lib/auth/roles";
 import { BrandMark } from "@/components/brand/brand-mark";
-import { Credits } from "@/components/brand/credits";
 
 // Per-role chip metadata used in the sidebar's account strip + the
 // Members tab roster. Keeping this near both consumers in a single
@@ -295,7 +294,6 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
         {/* User section */}
         <div className="shrink-0 border-t border-border p-3">
-          <Credits className="mb-2 px-3 text-[11px]" linkClassName="text-foreground/80 hover:text-primary" />
           {/* Account name display — surfaced only when the account
               name differs from the user's own name (see
               `showAccountStrip`). For a default solo account the two

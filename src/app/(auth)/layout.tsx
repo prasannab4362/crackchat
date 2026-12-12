@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { BRAND } from "@/config/brand";
 import { BrandMark } from "@/components/brand/brand-mark";
-import { Credits } from "@/components/brand/credits";
 
 // Shared metadata for auth pages (login / signup / forgot-password).
 // None of these should be indexed — they'd compete with the marketing
@@ -79,10 +78,6 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           </ul>
         </div>
 
-        <Credits
-          className="relative text-sm"
-          linkClassName="underline decoration-[#d8a7b1]/60 hover:decoration-[#d8a7b1]"
-        />
       </aside>
 
       {/* Form column */}
@@ -104,10 +99,6 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           {children}
         </div>
 
-        <Credits
-          className="pb-6 text-center lg:hidden"
-          linkClassName="text-foreground hover:text-primary"
-        />
       </div>
     </div>
   );
