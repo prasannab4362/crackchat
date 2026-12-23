@@ -159,7 +159,20 @@ export async function GET(request: Request) {
       )
     }
 
-    // Fetch all whatsapp configs to check verify tokens
+    // Platform verify token. With Embedded Signup there is ONE webhook,
+    // on the platform's own Meta App, shared by every workspace — so its
+    // verify token belongs to the deployment, not to a workspace row.
+    // Workspaces connected through Embedded Signup never paste a token
+    // into the settings form, so without this they could not verify.
+    const platformToken = process.env.META_WEBHOOK_VERIFY_TOKEN?.trim()
+    if (platformToken && verifyTokenMatches(platformToken, verifyToken)) {
+      return new Response(challenge, {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain' },
+      })
+    }
+
+    // Fall back to per-workspace tokens (bring-your-own-app setups).
     const { data: configs, error: configError } = await supabaseAdmin()
       .from('whatsapp_config')
       .select('id, verify_token')

@@ -254,6 +254,7 @@ vi.mock('@/lib/contacts/dedupe', () => ({
 
 vi.mock('@/lib/whatsapp/webhook-signature', () => ({
   verifyMetaWebhookSignature: () => true,
+  verifyTokenMatches: (a: string, b: string) => a === b,
 }))
 vi.mock('@/lib/whatsapp/template-webhook', () => ({
   isTemplateWebhookField: (field: string) =>
@@ -277,7 +278,7 @@ vi.mock('@/lib/whatsapp/message-status-sync', () => ({
   applyMessageStatus: h.applyMessageStatus,
 }))
 
-import { POST } from './route'
+import { GET, POST } from './route'
 import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
 import { findExistingContact } from '@/lib/contacts/dedupe'
 import { handleTemplateWebhookChange } from '@/lib/whatsapp/template-webhook'
@@ -1171,5 +1172,29 @@ describe('inbound webhook: first_inbound_message fires once', () => {
     h.state.messageUpsertResult = []
     await runWebhook()
     expect(h.state.firstInboundClaims).toBe(0)
+  })
+})
+
+describe('webhook verification: platform verify token', () => {
+  const verifyUrl = (token: string) =>
+    `https://app.example.com/api/whatsapp/webhook?hub.mode=subscribe&hub.verify_token=${token}&hub.challenge=CHALLENGE-42`
+
+  beforeEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('answers the challenge when the token matches META_WEBHOOK_VERIFY_TOKEN', async () => {
+    vi.stubEnv('META_WEBHOOK_VERIFY_TOKEN', 'platform-secret')
+    const res = (await GET(new Request(verifyUrl('platform-secret')))) as Response
+    expect(res.status).toBe(200)
+    expect(await res.text()).toBe('CHALLENGE-42')
+  })
+
+  it('does not accept a different token just because the env var is set', async () => {
+    vi.stubEnv('META_WEBHOOK_VERIFY_TOKEN', 'platform-secret')
+    const res = (await GET(new Request(verifyUrl('wrong')))) as unknown as {
+      init?: { status?: number }
+    }
+    expect(res.init?.status).toBe(403)
   })
 })
