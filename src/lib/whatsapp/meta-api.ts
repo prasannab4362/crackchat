@@ -116,6 +116,63 @@ export async function throwMetaError(response: Response, fallback: string): Prom
   throw await readMetaError(response, fallback)
 }
 
+/**
+ * Meta's "(#10) Viewer cannot access the provided Paid Message Account <id>".
+ *
+ * Meta now splits a WABA into a WhatsApp account (the number) and a
+ * Messaging account (billing). When a send names no Messaging account,
+ * Meta picks one itself — and for some Embedded Signup numbers it picks
+ * one the token was never granted, so every send fails with this error.
+ */
+export function isPaidMessageAccountError(err: unknown): boolean {
+  return (
+    err instanceof MetaApiError &&
+    err.code === 10 &&
+    /paid message account/i.test(err.message)
+  )
+}
+
+/**
+ * POST a payload to `/{phone-number-id}/messages` and return Meta's message id.
+ *
+ * Sends exactly what the caller built. If Meta refuses with the Paid
+ * Message Account error and a `messagingAccountId` is known (the WABA the
+ * token was granted), it retries once naming that account explicitly.
+ * The field is NOT sent up front: for numbers set up by hand the stored
+ * WABA id is not always a Messaging account the token may bill, and
+ * naming it would break sends that work today. The first attempt failed,
+ * so the retry can never deliver a message twice.
+ */
+async function postMessage(
+  phoneNumberId: string,
+  accessToken: string,
+  body: Record<string, unknown>,
+  messagingAccountId?: string | null,
+): Promise<MetaSendResult> {
+  const url = `${META_API_BASE}/${phoneNumberId}/messages`
+  const send = (payload: Record<string, unknown>) =>
+    fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(payload),
+    })
+
+  let response = await send(body)
+  if (!response.ok) {
+    const err = await readMetaError(response, `Meta API error: ${response.status}`)
+    if (!messagingAccountId || !isPaidMessageAccountError(err)) throw err
+    response = await send({ ...body, messaging_account_id: messagingAccountId })
+    if (!response.ok) {
+      await throwMetaError(response, `Meta API error: ${response.status}`)
+    }
+  }
+  const data = await response.json()
+  return { messageId: data.messages[0].id }
+}
+
 // ============================================================
 // Phone number / account
 // ============================================================
@@ -385,6 +442,10 @@ export interface SendTextMessageArgs {
   /** Meta's message_id of the message being replied to. Adds a `context` field
    *  so WhatsApp renders the new message as a reply with a quote preview. */
   contextMessageId?: string
+
+  /** The WABA id. Used only to retry a send Meta refused with the Paid
+   *  Message Account error — see `postMessage`. */
+  messagingAccountId?: string | null
 }
 
 /**
@@ -395,7 +456,6 @@ export async function sendTextMessage(
   args: SendTextMessageArgs
 ): Promise<MetaSendResult> {
   const { phoneNumberId, accessToken, to, text, contextMessageId } = args
-  const url = `${META_API_BASE}/${phoneNumberId}/messages`
   const body: Record<string, unknown> = {
     messaging_product: 'whatsapp',
     ...recipientFields(to),
@@ -405,19 +465,7 @@ export async function sendTextMessage(
   if (contextMessageId) {
     body.context = { message_id: contextMessageId }
   }
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${accessToken}`,
-    },
-    body: JSON.stringify(body),
-  })
-  if (!response.ok) {
-    await throwMetaError(response, `Meta API error: ${response.status}`)
-  }
-  const data = await response.json()
-  return { messageId: data.messages[0].id }
+  return postMessage(phoneNumberId, accessToken, body, args.messagingAccountId)
 }
 
 export type MediaKind = 'image' | 'video' | 'document' | 'audio'
@@ -435,6 +483,10 @@ export interface SendMediaMessageArgs {
   /** Document-only. Shown in the recipient's chat as the file name. Ignored for image/video/audio. */
   filename?: string
   contextMessageId?: string
+
+  /** The WABA id. Used only to retry a send Meta refused with the Paid
+   *  Message Account error — see `postMessage`. */
+  messagingAccountId?: string | null
 }
 
 /**
@@ -454,7 +506,6 @@ export async function sendMediaMessage(
 ): Promise<MetaSendResult> {
   const { phoneNumberId, accessToken, to, kind, link, mediaId, caption, filename, contextMessageId } = args
   if (!link && !mediaId) throw new Error('sendMediaMessage requires a link or media ID.')
-  const url = `${META_API_BASE}/${phoneNumberId}/messages`
 
   // Audio accepts neither caption nor filename per Meta's spec — adding
   // either yields a 400. image/video/document accept a caption; only
@@ -471,19 +522,7 @@ export async function sendMediaMessage(
   }
   if (contextMessageId) body.context = { message_id: contextMessageId }
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${accessToken}`,
-    },
-    body: JSON.stringify(body),
-  })
-  if (!response.ok) {
-    await throwMetaError(response, `Meta API error: ${response.status}`)
-  }
-  const data = await response.json()
-  return { messageId: data.messages[0].id }
+  return postMessage(phoneNumberId, accessToken, body, args.messagingAccountId)
 }
 
 import type { MessageTemplate } from '@/types'
@@ -522,6 +561,10 @@ export interface SendTemplateMessageArgs {
   messageParams?: SendTimeParams
   /** Meta's message_id of the message being replied to. */
   contextMessageId?: string
+
+  /** The WABA id. Used only to retry a send Meta refused with the Paid
+   *  Message Account error — see `postMessage`. */
+  messagingAccountId?: string | null
 }
 
 /**
@@ -549,7 +592,6 @@ export async function sendTemplateMessage(
     messageParams,
     contextMessageId,
   } = args
-  const url = `${META_API_BASE}/${phoneNumberId}/messages`
 
   const templatePayload: Record<string, unknown> = {
     name: templateName,
@@ -593,19 +635,7 @@ export async function sendTemplateMessage(
     body.context = { message_id: contextMessageId }
   }
 
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${accessToken}`,
-    },
-    body: JSON.stringify(body),
-  })
-  if (!response.ok) {
-    await throwMetaError(response, `Meta API error: ${response.status}`)
-  }
-  const data = await response.json()
-  return { messageId: data.messages[0].id }
+  return postMessage(phoneNumberId, accessToken, body, args.messagingAccountId)
 }
 
 async function signTemplateMedia(link: string, accountId?: string): Promise<string> {
@@ -843,6 +873,10 @@ export interface SendReactionMessageArgs {
   targetMessageId: string
   /** Single emoji, or empty string to remove an existing reaction. */
   emoji: string
+
+  /** The WABA id. Used only to retry a send Meta refused with the Paid
+   *  Message Account error — see `postMessage`. */
+  messagingAccountId?: string | null
 }
 
 /**
@@ -853,25 +887,17 @@ export async function sendReactionMessage(
   args: SendReactionMessageArgs
 ): Promise<MetaSendResult> {
   const { phoneNumberId, accessToken, to, targetMessageId, emoji } = args
-  const url = `${META_API_BASE}/${phoneNumberId}/messages`
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${accessToken}`,
-    },
-    body: JSON.stringify({
+  return postMessage(
+    phoneNumberId,
+    accessToken,
+    {
       messaging_product: 'whatsapp',
       ...recipientFields(to),
       type: 'reaction',
       reaction: { message_id: targetMessageId, emoji },
-    }),
-  })
-  if (!response.ok) {
-    await throwMetaError(response, `Meta API error: ${response.status}`)
-  }
-  const data = await response.json()
-  return { messageId: data.messages[0].id }
+    },
+    args.messagingAccountId,
+  )
 }
 
 // ============================================================
@@ -973,6 +999,10 @@ export interface SendInteractiveButtonsArgs {
   buttons: InteractiveButton[]
   /** Meta's message_id of the message being replied to (quote preview). */
   contextMessageId?: string
+
+  /** The WABA id. Used only to retry a send Meta refused with the Paid
+   *  Message Account error — see `postMessage`. */
+  messagingAccountId?: string | null
 }
 
 /**
@@ -1036,20 +1066,7 @@ export async function sendInteractiveButtons(
   }
   if (contextMessageId) body.context = { message_id: contextMessageId }
 
-  const url = `${META_API_BASE}/${phoneNumberId}/messages`
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${accessToken}`,
-    },
-    body: JSON.stringify(body),
-  })
-  if (!response.ok) {
-    await throwMetaError(response, `Meta API error: ${response.status}`)
-  }
-  const data = await response.json()
-  return { messageId: data.messages[0].id }
+  return postMessage(phoneNumberId, accessToken, body, args.messagingAccountId)
 }
 
 export interface InteractiveListRow {
@@ -1082,6 +1099,10 @@ export interface SendInteractiveListArgs {
    */
   sections: InteractiveListSection[]
   contextMessageId?: string
+
+  /** The WABA id. Used only to retry a send Meta refused with the Paid
+   *  Message Account error — see `postMessage`. */
+  messagingAccountId?: string | null
 }
 
 /**
@@ -1167,20 +1188,7 @@ export async function sendInteractiveList(
   }
   if (contextMessageId) body.context = { message_id: contextMessageId }
 
-  const url = `${META_API_BASE}/${phoneNumberId}/messages`
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${accessToken}`,
-    },
-    body: JSON.stringify(body),
-  })
-  if (!response.ok) {
-    await throwMetaError(response, `Meta API error: ${response.status}`)
-  }
-  const data = await response.json()
-  return { messageId: data.messages[0].id }
+  return postMessage(phoneNumberId, accessToken, body, args.messagingAccountId)
 }
 
 function validateInteractiveBody(bodyText: string): void {

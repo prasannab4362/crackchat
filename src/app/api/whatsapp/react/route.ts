@@ -101,7 +101,7 @@ export async function POST(request: Request) {
     // WhatsApp config + access token. Account-scoped post-multi-user.
     const { data: config, error: configError } = await supabase
       .from('whatsapp_config')
-      .select('phone_number_id, access_token')
+      .select('phone_number_id, access_token, waba_id')
       .eq('account_id', accountId)
       .single();
 
@@ -117,6 +117,7 @@ export async function POST(request: Request) {
     try {
       await sendReactionMessage({
         phoneNumberId: config.phone_number_id,
+        messagingAccountId: config.waba_id,
         accessToken,
         to: sendTarget.target,
         targetMessageId: targetMessage.message_id,

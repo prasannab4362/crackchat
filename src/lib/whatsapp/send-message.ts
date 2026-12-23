@@ -371,6 +371,7 @@ export async function sendMessageToConversation(
       const result = await sendTemplateMessage({
         accountId,
         phoneNumberId: config.phone_number_id,
+        messagingAccountId: config.waba_id,
         accessToken,
         to: phone,
         templateName: templateName!,
@@ -385,6 +386,7 @@ export async function sendMessageToConversation(
     if (isMediaKind) {
       const result = await sendMediaMessage({
         phoneNumberId: config.phone_number_id,
+        messagingAccountId: config.waba_id,
         accessToken,
         to: phone,
         kind: messageType as MediaKind,
@@ -400,6 +402,7 @@ export async function sendMessageToConversation(
       if (p.kind === 'buttons') {
         const result = await sendInteractiveButtons({
           phoneNumberId: config.phone_number_id,
+          messagingAccountId: config.waba_id,
           accessToken,
           to: phone,
           bodyText: p.body,
@@ -412,6 +415,7 @@ export async function sendMessageToConversation(
       }
       const result = await sendInteractiveList({
         phoneNumberId: config.phone_number_id,
+        messagingAccountId: config.waba_id,
         accessToken,
         to: phone,
         bodyText: p.body,
@@ -425,6 +429,7 @@ export async function sendMessageToConversation(
     }
     const result = await sendTextMessage({
       phoneNumberId: config.phone_number_id,
+      messagingAccountId: config.waba_id,
       accessToken,
       to: phone,
       text: contentText!,

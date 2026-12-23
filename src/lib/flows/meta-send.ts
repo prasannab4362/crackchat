@@ -44,10 +44,10 @@ const t = getT('LibErrors')
 export async function loadAccountMetaCredentials(
   db: ReturnType<typeof supabaseAdmin>,
   accountId: string,
-): Promise<{ phoneNumberId: string; accessToken: string }> {
+): Promise<{ phoneNumberId: string; accessToken: string; messagingAccountId: string | null }> {
   const { data: config, error: configErr } = await db
     .from('whatsapp_config')
-    .select('phone_number_id, access_token')
+    .select('phone_number_id, access_token, waba_id')
     .eq('account_id', accountId)
     .single()
   if (configErr || !config) {
@@ -56,6 +56,7 @@ export async function loadAccountMetaCredentials(
   return {
     phoneNumberId: config.phone_number_id,
     accessToken: decrypt(config.access_token),
+    messagingAccountId: config.waba_id ?? null,
   }
 }
 
@@ -118,7 +119,7 @@ export async function engineSendText(
   }
   const sanitized = sendTarget.target
 
-  const { phoneNumberId, accessToken } = await loadAccountMetaCredentials(
+  const { phoneNumberId, accessToken, messagingAccountId } = await loadAccountMetaCredentials(
     db,
     args.accountId,
   )
@@ -127,6 +128,7 @@ export async function engineSendText(
     const r = await sendTextMessage({
       phoneNumberId,
       accessToken,
+      messagingAccountId,
       to: phone,
       text: args.text,
     })
@@ -232,7 +234,7 @@ export async function engineSendMedia(
   }
   const sanitized = sendTarget.target
 
-  const { phoneNumberId, accessToken } = await loadAccountMetaCredentials(
+  const { phoneNumberId, accessToken, messagingAccountId } = await loadAccountMetaCredentials(
     db,
     args.accountId,
   )
@@ -241,6 +243,7 @@ export async function engineSendMedia(
     const r = await sendMediaMessage({
       phoneNumberId,
       accessToken,
+      messagingAccountId,
       to: phone,
       kind: args.kind,
       link: args.link,
@@ -388,7 +391,7 @@ async function sendInteractiveViaMeta(
   }
   const sanitized = sendTarget.target
 
-  const { phoneNumberId, accessToken } = await loadAccountMetaCredentials(
+  const { phoneNumberId, accessToken, messagingAccountId } = await loadAccountMetaCredentials(
     db,
     input.accountId,
   )
@@ -398,6 +401,7 @@ async function sendInteractiveViaMeta(
       const r = await sendInteractiveButtons({
         phoneNumberId,
         accessToken,
+        messagingAccountId,
         to: phone,
         bodyText: input.bodyText,
         buttons: input.buttons,
@@ -409,6 +413,7 @@ async function sendInteractiveViaMeta(
     const r = await sendInteractiveList({
       phoneNumberId,
       accessToken,
+      messagingAccountId,
       to: phone,
       bodyText: input.bodyText,
       buttonLabel: input.buttonLabel,

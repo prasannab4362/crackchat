@@ -178,6 +178,7 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
       const r = await sendTemplateMessage({
         accountId: input.accountId,
         phoneNumberId: config.phone_number_id,
+        messagingAccountId: config.waba_id,
         accessToken,
         to: phone,
         templateName: input.templateName,
@@ -189,6 +190,7 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
     }
     const r = await sendTextMessage({
       phoneNumberId: config.phone_number_id,
+      messagingAccountId: config.waba_id,
       accessToken,
       to: phone,
       text: input.text,

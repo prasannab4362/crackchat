@@ -191,6 +191,7 @@ export async function POST(request: Request) {
           const result = await sendTemplateMessage({
             accountId,
             phoneNumberId: config.phone_number_id,
+            messagingAccountId: config.waba_id,
             accessToken,
             to: variant,
             templateName: template_name,

@@ -68,6 +68,8 @@ export interface BroadcastPlan {
   templateLanguage: string;
   phoneNumberId: string;
   accessToken: string;
+  /** WABA id — lets a send retry past Meta's Paid Message Account error. */
+  messagingAccountId?: string | null;
   templateRow: MessageTemplate | null;
   planned: PlannedRecipient[];
   /** Phones rejected up front (invalid E.164) — counted as failed. */
@@ -245,6 +247,7 @@ export async function createBroadcast(
     templateLanguage: resolvedTemplate.language,
     phoneNumberId: config.phone_number_id,
     accessToken,
+    messagingAccountId: config.waba_id ?? null,
     templateRow,
     planned,
     rejected,
@@ -280,6 +283,7 @@ export async function deliverBroadcast(
           accountId: plan.accountId,
           phoneNumberId: plan.phoneNumberId,
           accessToken: plan.accessToken,
+          messagingAccountId: plan.messagingAccountId,
           to: variant,
           templateName: plan.templateName,
           language: plan.templateLanguage,
